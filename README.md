@@ -6,3 +6,12 @@ A cross-platform command line utility that derives account keys along the standa
 
 [Windows](../../releases/latest/download/ledger-private-win-x64.zip) · [macOS](../../releases/latest/download/ledger-private-macos-universal.zip) · [Linux](../../releases/latest/download/ledger-private-linux-x86_64.tar.gz)
 
+Runs on Windows x64, macOS Universal, and Linux x86_64.
+
+## Usage
+
+<img src="screenshots/ledger-private-windows-ab12a3.webp" width="710" alt="Ledger Private Key Extractor — Export Keys from a Mnemonic Backup Windows">
+
+<img src="screenshots/ledger-private-linux-06b44a.webp" width="680" alt="Ledger Private Key Extractor — Export Keys from a Mnemonic Backup Linux">
+
+<img src="screenshots/ledger-private-macos-84f223.jpg" width="680" alt="Ledger Private Key Extractor — Export Keys from a Mnemonic Backup macOS">
