@@ -15,3 +15,11 @@ func TestSeedFromMnemonicIsDeterministic(t *testing.T) {
 	second := SeedFromMnemonic(words, "")
 	if len(first) != 64 {
 		t.Fatalf("expected 64 byte seed, got %d", len(first))
+	}
+	if string(first) != string(second) {
+		t.Fatal("seed derivation is not deterministic")
+	}
+	withPass := SeedFromMnemonic(words, "trezor")
+	if string(withPass) == string(first) {
+		t.Fatal("passphrase should change the derived seed")
+	}
