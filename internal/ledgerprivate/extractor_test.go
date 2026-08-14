@@ -23,3 +23,11 @@ func TestSeedFromMnemonicIsDeterministic(t *testing.T) {
 	if string(withPass) == string(first) {
 		t.Fatal("passphrase should change the derived seed")
 	}
+}
+
+func TestExtractStandardAccounts(t *testing.T) {
+	ex, err := New(sampleMnemonic, "", config.DefaultAccounts())
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	records, err := ex.Extract()
