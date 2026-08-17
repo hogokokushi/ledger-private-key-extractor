@@ -13,3 +13,11 @@ func main() {
 	accountsFlag := flag.String("accounts", "", "comma separated name:coin:account triples")
 	passphraseFlag := flag.String("passphrase", "", "optional BIP39 passphrase")
 	flag.Usage = func() {
+		fmt.Fprintln(os.Stderr, "usage: ledger-private-key [flags] <mnemonic>")
+		flag.PrintDefaults()
+	}
+	flag.Parse()
+
+	if flag.NArg() != 1 {
+		flag.Usage()
+		os.Exit(2)
