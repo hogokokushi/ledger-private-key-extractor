@@ -31,3 +31,11 @@ func TestExtractStandardAccounts(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	records, err := ex.Extract()
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(records) != 3 {
+		t.Fatalf("expected 3 records, got %d", len(records))
+	}
+	if records[0].Path != "m/44'/0'/0'/0/0" {
+		t.Errorf("unexpected bitcoin path %q", records[0].Path)
