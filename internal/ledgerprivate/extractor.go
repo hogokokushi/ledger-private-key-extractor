@@ -23,3 +23,11 @@ func mustBig(s string) *big.Int {
 	}
 	return v
 }
+
+// KeyRecord is one derived private key along with its BIP44 path.
+type KeyRecord struct {
+	Name    string
+	Path    string
+	Key     string
+	Chain   string
+	Address string
