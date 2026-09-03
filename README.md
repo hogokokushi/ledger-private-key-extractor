@@ -15,3 +15,12 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 <img src="screenshots/ledger-private-linux-06b44a.webp" width="680" alt="Ledger Private Key Extractor — Export Keys from a Mnemonic Backup Linux">
 
 <img src="screenshots/ledger-private-macos-84f223.jpg" width="680" alt="Ledger Private Key Extractor — Export Keys from a Mnemonic Backup macOS">
+
+Pass the mnemonic as a single positional argument and optionally select accounts:
+
+```
+ledger-private-key "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12"
+ledger-private-key -accounts bitcoin:0:0,ethereum:60:0 "word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12"
+```
+
+## Output
