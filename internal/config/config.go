@@ -25,3 +25,12 @@ type Config struct {
 func DefaultAccounts() []AccountSpec {
 	return []AccountSpec{
 		{Name: "bitcoin", Coin: 0, Account: 0},
+		{Name: "litecoin", Coin: 2, Account: 0},
+		{Name: "ethereum", Coin: 60, Account: 0},
+	}
+}
+
+// ParseAccounts turns a comma separated list of name:coin:account triples
+// into AccountSpec values. An empty list yields the default accounts.
+func ParseAccounts(raw string) ([]AccountSpec, error) {
+	raw = strings.TrimSpace(raw)
