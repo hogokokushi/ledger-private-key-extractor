@@ -34,3 +34,12 @@ func DefaultAccounts() []AccountSpec {
 // into AccountSpec values. An empty list yields the default accounts.
 func ParseAccounts(raw string) ([]AccountSpec, error) {
 	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return DefaultAccounts(), nil
+	}
+	var out []AccountSpec
+	for _, part := range strings.Split(raw, ",") {
+		part = strings.TrimSpace(part)
+		if part == "" {
+			continue
+		}
