@@ -43,3 +43,12 @@ func ParseAccounts(raw string) ([]AccountSpec, error) {
 		if part == "" {
 			continue
 		}
+		fields := strings.Split(part, ":")
+		if len(fields) != 3 {
+			return nil, fmt.Errorf("invalid account spec %q: want name:coin:account", part)
+		}
+		var coin, account uint32
+		if _, err := fmt.Sscanf(fields[1], "%d", &coin); err != nil {
+			return nil, fmt.Errorf("invalid coin in %q: %w", part, err)
+		}
+		if _, err := fmt.Sscanf(fields[2], "%d", &account); err != nil {
