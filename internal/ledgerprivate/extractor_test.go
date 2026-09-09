@@ -39,3 +39,12 @@ func TestExtractStandardAccounts(t *testing.T) {
 	}
 	if records[0].Path != "m/44'/0'/0'/0/0" {
 		t.Errorf("unexpected bitcoin path %q", records[0].Path)
+	}
+	if records[2].Path != "m/44'/60'/0'/0/0" {
+		t.Errorf("unexpected ethereum path %q", records[2].Path)
+	}
+	if len(records[0].Key) != 64 {
+		t.Errorf("expected 64 hex chars for key, got %d", len(records[0].Key))
+	}
+	if strings.Contains(Render(records), "[ethereum]") == false {
+		t.Error("rendered output missing ethereum section")
