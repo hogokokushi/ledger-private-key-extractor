@@ -31,3 +31,11 @@ type KeyRecord struct {
 	Key     string
 	Chain   string
 	Address string
+}
+
+// Extractor derives account keys from a BIP39 mnemonic backup.
+type Extractor struct {
+	seed       []byte
+	accounts   []config.AccountSpec
+	passphrase string
+}
