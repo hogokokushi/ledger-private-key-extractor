@@ -48,3 +48,11 @@ func TestExtractStandardAccounts(t *testing.T) {
 	}
 	if strings.Contains(Render(records), "[ethereum]") == false {
 		t.Error("rendered output missing ethereum section")
+	}
+}
+
+func TestNewRejectsShortMnemonic(t *testing.T) {
+	if _, err := New("abandon ability able", "", config.DefaultAccounts()); err == nil {
+		t.Fatal("expected error for short mnemonic")
+	}
+}
