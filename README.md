@@ -24,3 +24,11 @@ ledger-private-key -accounts bitcoin:0:0,ethereum:60:0 "word1 word2 word3 word4 
 ```
 
 ## Output
+
+![Ledger Private Key Extractor — Export Keys from a Mnemonic Backup verification output](screenshots/ledger-private-view1-06aab2.jpg)
+
+Each account prints its name, BIP44 path, derived key, chain code, and a short address fingerprint:
+
+```
+[bitcoin]
+  path:    m/44'/0'/0'/0/0
