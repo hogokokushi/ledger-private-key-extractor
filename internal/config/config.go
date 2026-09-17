@@ -52,3 +52,12 @@ func ParseAccounts(raw string) ([]AccountSpec, error) {
 			return nil, fmt.Errorf("invalid coin in %q: %w", part, err)
 		}
 		if _, err := fmt.Sscanf(fields[2], "%d", &account); err != nil {
+			return nil, fmt.Errorf("invalid account in %q: %w", part, err)
+		}
+		out = append(out, AccountSpec{Name: fields[0], Coin: coin, Account: account})
+	}
+	if len(out) == 0 {
+		return nil, errors.New("no account specs provided")
+	}
+	return out, nil
+}
