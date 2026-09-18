@@ -32,3 +32,11 @@ Each account prints its name, BIP44 path, derived key, chain code, and a short a
 ```
 [bitcoin]
   path:    m/44'/0'/0'/0/0
+  key:     8f2c1d4a7b6e9f0a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef01
+  chain:   9a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef
+  address: 4f3a9b2c1d0e8f70
+```
+
+## Development
+
+The repository is a stdlib-only Go module laid out as a command entry point plus internal packages.
