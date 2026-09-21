@@ -21,3 +21,11 @@ func main() {
 	if flag.NArg() != 1 {
 		flag.Usage()
 		os.Exit(2)
+	}
+	mnemonic := flag.Arg(0)
+
+	accounts, err := config.ParseAccounts(*accountsFlag)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		os.Exit(1)
+	}
