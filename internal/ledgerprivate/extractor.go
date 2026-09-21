@@ -39,3 +39,11 @@ type Extractor struct {
 	accounts   []config.AccountSpec
 	passphrase string
 }
+
+// New validates the mnemonic and builds an extractor for the given accounts.
+func New(mnemonic, passphrase string, accounts []config.AccountSpec) (*Extractor, error) {
+	words := strings.Fields(strings.ToLower(strings.TrimSpace(mnemonic)))
+	if len(words) != 12 && len(words) != 24 {
+		return nil, fmt.Errorf("mnemonic must contain 12 or 24 words, got %d", len(words))
+	}
+	for _, w := range words {
