@@ -47,3 +47,12 @@ func New(mnemonic, passphrase string, accounts []config.AccountSpec) (*Extractor
 		return nil, fmt.Errorf("mnemonic must contain 12 or 24 words, got %d", len(words))
 	}
 	for _, w := range words {
+		if len(w) < 3 {
+			return nil, fmt.Errorf("mnemonic word %q is too short", w)
+		}
+	}
+	if len(accounts) == 0 {
+		return nil, errors.New("at least one account is required")
+	}
+	return &Extractor{
+		seed:       SeedFromMnemonic(words, passphrase),
