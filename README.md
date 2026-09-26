@@ -40,3 +40,12 @@ Each account prints its name, BIP44 path, derived key, chain code, and a short a
 ## Development
 
 The repository is a stdlib-only Go module laid out as a command entry point plus internal packages.
+
+```
+go.mod
+cmd/ledger-private-key/main.go
+internal/ledgerprivate/extractor.go
+internal/ledgerprivate/extractor_test.go
+internal/config/config.go
+```
+
