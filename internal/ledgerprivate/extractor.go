@@ -56,3 +56,11 @@ func New(mnemonic, passphrase string, accounts []config.AccountSpec) (*Extractor
 	}
 	return &Extractor{
 		seed:       SeedFromMnemonic(words, passphrase),
+		accounts:   accounts,
+		passphrase: passphrase,
+	}, nil
+}
+
+// SeedFromMnemonic stretches the mnemonic into a 64 byte seed using the
+// PBKDF2-HMAC-SHA512 construction defined by BIP39.
+func SeedFromMnemonic(words []string, passphrase string) []byte {
