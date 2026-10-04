@@ -49,3 +49,12 @@ internal/ledgerprivate/extractor_test.go
 internal/config/config.go
 ```
 
+Run the test suite and build the binary locally:
+
+```
+go test ./...
+go build ./...
+```
+
+## Limitations
+
