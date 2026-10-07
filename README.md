@@ -58,3 +58,11 @@ go build ./...
 
 ## Limitations
 
+- Derivation is deterministic and offline; no network calls are made.
+- The mnemonic must contain 12 or 24 words; checksum validation against a full wordlist is not performed.
+- Point compression uses a hashed scalar stand-in, so derived addresses are fingerprints rather than spendable addresses.
+- The tool prints sensitive material to stdout; run it only on a machine you control.
+
+## License
+
+Released under the [MIT](LICENSE) license.
