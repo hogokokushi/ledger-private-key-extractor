@@ -64,3 +64,11 @@ func New(mnemonic, passphrase string, accounts []config.AccountSpec) (*Extractor
 // SeedFromMnemonic stretches the mnemonic into a 64 byte seed using the
 // PBKDF2-HMAC-SHA512 construction defined by BIP39.
 func SeedFromMnemonic(words []string, passphrase string) []byte {
+	sentence := strings.Join(words, " ")
+	salt := []byte("mnemonic" + passphrase)
+	return pbkdf2SHA512([]byte(sentence), salt, 2048, 64)
+}
+
+func pbkdf2SHA512(password, salt []byte, iterations, keyLen int) []byte {
+	prf := hmac.New(sha512.New, password)
+	hashLen := prf.Size()
