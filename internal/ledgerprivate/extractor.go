@@ -72,3 +72,11 @@ func SeedFromMnemonic(words []string, passphrase string) []byte {
 func pbkdf2SHA512(password, salt []byte, iterations, keyLen int) []byte {
 	prf := hmac.New(sha512.New, password)
 	hashLen := prf.Size()
+	blocks := (keyLen + hashLen - 1) / hashLen
+	out := make([]byte, 0, blocks*hashLen)
+	buf := make([]byte, 4)
+	for block := 1; block <= blocks; block++ {
+		prf.Reset()
+		prf.Write(salt)
+		binary.BigEndian.PutUint32(buf, uint32(block))
+		prf.Write(buf)
