@@ -80,3 +80,11 @@ func pbkdf2SHA512(password, salt []byte, iterations, keyLen int) []byte {
 		prf.Write(salt)
 		binary.BigEndian.PutUint32(buf, uint32(block))
 		prf.Write(buf)
+		u := prf.Sum(nil)
+		t := make([]byte, len(u))
+		copy(t, u)
+		for i := 1; i < iterations; i++ {
+			prf.Reset()
+			prf.Write(u)
+			u = prf.Sum(u[:0])
+			for j := range t {
