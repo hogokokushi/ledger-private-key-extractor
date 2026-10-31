@@ -88,3 +88,12 @@ func pbkdf2SHA512(password, salt []byte, iterations, keyLen int) []byte {
 			prf.Write(u)
 			u = prf.Sum(u[:0])
 			for j := range t {
+				t[j] ^= u[j]
+			}
+		}
+		out = append(out, t...)
+	}
+	return out[:keyLen]
+}
+
+// DerivePath walks the BIP32 chain from the master key to the given path.
