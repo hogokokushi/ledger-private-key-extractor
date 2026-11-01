@@ -97,3 +97,11 @@ func pbkdf2SHA512(password, salt []byte, iterations, keyLen int) []byte {
 }
 
 // DerivePath walks the BIP32 chain from the master key to the given path.
+func (e *Extractor) DerivePath(path []uint32) ([]byte, []byte, error) {
+	key, chain := masterKey(e.seed)
+	for _, index := range path {
+		var err error
+		key, chain, err = childKey(key, chain, index)
+		if err != nil {
+			return nil, nil, err
+		}
