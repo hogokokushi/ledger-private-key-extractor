@@ -105,3 +105,11 @@ func (e *Extractor) DerivePath(path []uint32) ([]byte, []byte, error) {
 		if err != nil {
 			return nil, nil, err
 		}
+	}
+	return key, chain, nil
+}
+
+func masterKey(seed []byte) ([]byte, []byte) {
+	mac := hmac.New(sha512.New, []byte("Bitcoin seed"))
+	mac.Write(seed)
+	sum := mac.Sum(nil)
