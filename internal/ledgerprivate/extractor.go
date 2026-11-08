@@ -113,3 +113,11 @@ func masterKey(seed []byte) ([]byte, []byte) {
 	mac := hmac.New(sha512.New, []byte("Bitcoin seed"))
 	mac.Write(seed)
 	sum := mac.Sum(nil)
+	return sum[:32], sum[32:]
+}
+
+func childKey(key, chain []byte, index uint32) ([]byte, []byte, error) {
+	data := make([]byte, 0, 37)
+	if index >= 0x80000000 {
+		data = append(data, 0)
+		data = append(data, key...)
