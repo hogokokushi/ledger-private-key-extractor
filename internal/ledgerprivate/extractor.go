@@ -121,3 +121,12 @@ func childKey(key, chain []byte, index uint32) ([]byte, []byte, error) {
 	if index >= 0x80000000 {
 		data = append(data, 0)
 		data = append(data, key...)
+	} else {
+		compressed := compressPoint(key)
+		data = append(data, compressed...)
+	}
+	var idx [4]byte
+	binary.BigEndian.PutUint32(idx[:], index)
+	data = append(data, idx[:]...)
+
+	mac := hmac.New(sha512.New, chain)
