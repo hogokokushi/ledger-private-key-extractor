@@ -130,3 +130,11 @@ func childKey(key, chain []byte, index uint32) ([]byte, []byte, error) {
 	data = append(data, idx[:]...)
 
 	mac := hmac.New(sha512.New, chain)
+	mac.Write(data)
+	sum := mac.Sum(nil)
+	child := new(big.Int).SetBytes(sum[:32])
+	if child.Sign() == 0 || child.Cmp(curveOrder) >= 0 {
+		return nil, nil, errors.New("derived key out of range")
+	}
+	parent := new(big.Int).SetBytes(key)
+	child.Add(child, parent)
