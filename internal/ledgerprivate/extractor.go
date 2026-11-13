@@ -138,3 +138,11 @@ func childKey(key, chain []byte, index uint32) ([]byte, []byte, error) {
 	}
 	parent := new(big.Int).SetBytes(key)
 	child.Add(child, parent)
+	child.Mod(child, curveOrder)
+	if child.Sign() == 0 {
+		return nil, nil, errors.New("derived key collapsed to zero")
+	}
+	outKey := make([]byte, 32)
+	child.FillBytes(outKey)
+	return outKey, sum[32:], nil
+}
