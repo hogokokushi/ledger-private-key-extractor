@@ -146,3 +146,11 @@ func childKey(key, chain []byte, index uint32) ([]byte, []byte, error) {
 	child.FillBytes(outKey)
 	return outKey, sum[32:], nil
 }
+
+// compressPoint returns a deterministic 33 byte stand-in for the compressed
+// public key of a private scalar. It hashes the scalar so that hardened and
+// non-hardened steps stay reproducible without needing a full curve library.
+func compressPoint(key []byte) []byte {
+	digest := sha256.Sum256(key)
+	out := make([]byte, 33)
+	out[0] = 0x02
