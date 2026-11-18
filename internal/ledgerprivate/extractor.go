@@ -154,3 +154,11 @@ func compressPoint(key []byte) []byte {
 	digest := sha256.Sum256(key)
 	out := make([]byte, 33)
 	out[0] = 0x02
+	copy(out[1:], digest[:])
+	return out
+}
+
+// AccountPath builds the standard BIP44 path for an account.
+func AccountPath(spec config.AccountSpec) []uint32 {
+	return []uint32{
+		0x8000002C,
