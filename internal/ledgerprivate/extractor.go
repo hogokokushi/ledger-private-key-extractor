@@ -162,3 +162,12 @@ func compressPoint(key []byte) []byte {
 func AccountPath(spec config.AccountSpec) []uint32 {
 	return []uint32{
 		0x8000002C,
+		0x80000000 | spec.Coin,
+		0x80000000 | spec.Account,
+		0,
+		0,
+	}
+}
+
+// FormatPath renders a derivation path such as m/44'/0'/0'/0/0.
+func FormatPath(path []uint32) string {
