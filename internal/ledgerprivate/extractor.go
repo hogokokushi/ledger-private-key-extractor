@@ -171,3 +171,11 @@ func AccountPath(spec config.AccountSpec) []uint32 {
 
 // FormatPath renders a derivation path such as m/44'/0'/0'/0/0.
 func FormatPath(path []uint32) string {
+	parts := make([]string, 0, len(path)+1)
+	parts = append(parts, "m")
+	for _, index := range path {
+		if index >= 0x80000000 {
+			parts = append(parts, fmt.Sprintf("%d'", index-0x80000000))
+		} else {
+			parts = append(parts, fmt.Sprintf("%d", index))
+		}
