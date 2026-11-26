@@ -179,3 +179,11 @@ func FormatPath(path []uint32) string {
 		} else {
 			parts = append(parts, fmt.Sprintf("%d", index))
 		}
+	}
+	return strings.Join(parts, "/")
+}
+
+// Extract derives one key record per configured account.
+func (e *Extractor) Extract() ([]KeyRecord, error) {
+	records := make([]KeyRecord, 0, len(e.accounts))
+	for _, spec := range e.accounts {
