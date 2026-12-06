@@ -187,3 +187,11 @@ func FormatPath(path []uint32) string {
 func (e *Extractor) Extract() ([]KeyRecord, error) {
 	records := make([]KeyRecord, 0, len(e.accounts))
 	for _, spec := range e.accounts {
+		path := AccountPath(spec)
+		key, chain, err := e.DerivePath(path)
+		if err != nil {
+			return nil, fmt.Errorf("account %s: %w", spec.Name, err)
+		}
+		records = append(records, KeyRecord{
+			Name:    spec.Name,
+			Path:    FormatPath(path),
