@@ -195,3 +195,12 @@ func (e *Extractor) Extract() ([]KeyRecord, error) {
 		records = append(records, KeyRecord{
 			Name:    spec.Name,
 			Path:    FormatPath(path),
+			Key:     fmt.Sprintf("%x", key),
+			Chain:   fmt.Sprintf("%x", chain),
+			Address: fingerprint(key),
+		})
+	}
+	return records, nil
+}
+
+func fingerprint(key []byte) string {
