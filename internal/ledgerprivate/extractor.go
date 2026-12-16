@@ -204,3 +204,11 @@ func (e *Extractor) Extract() ([]KeyRecord, error) {
 }
 
 func fingerprint(key []byte) string {
+	digest := sha256.Sum256(key)
+	return fmt.Sprintf("%x", digest[:8])
+}
+
+// Render formats the extracted records as a plain text table.
+func Render(records []KeyRecord) string {
+	var b strings.Builder
+	for _, r := range records {
