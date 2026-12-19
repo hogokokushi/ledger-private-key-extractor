@@ -212,3 +212,11 @@ func fingerprint(key []byte) string {
 func Render(records []KeyRecord) string {
 	var b strings.Builder
 	for _, r := range records {
+		fmt.Fprintf(&b, "[%s]\n", r.Name)
+		fmt.Fprintf(&b, "  path:    %s\n", r.Path)
+		fmt.Fprintf(&b, "  key:     %s\n", r.Key)
+		fmt.Fprintf(&b, "  chain:   %s\n", r.Chain)
+		fmt.Fprintf(&b, "  address: %s\n", r.Address)
+	}
+	return b.String()
+}
